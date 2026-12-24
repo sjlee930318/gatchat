@@ -286,6 +286,7 @@ async function applyUpdate() {
 
 /* ---------- 시작 ---------- */
 
+$('apk').hidden = Boolean(native) || !/Android/.test(navigator.userAgent);
 $('knob').onclick = draw;
 $('refill').onclick = refill;
 $('close').onclick = () => $('result').close();

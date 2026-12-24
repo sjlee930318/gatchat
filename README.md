@@ -44,10 +44,18 @@ git push -u origin main
 버전 고정은 서비스 워커가 있어야 하므로 HTTPS 또는 localhost에서 동작합니다.
 ## iOS·Android 앱
 
-웹을 먼저 배포한 뒤, GitHub의 Actions 탭에서 **앱 빌드**를 골라 Run workflow를 누릅니다. 끝나면 실행 결과 아래에서 받습니다.
+`main`에 푸시하면 웹과 함께 안드로이드 APK도 만들어져 `https://<계정>.github.io/<레포>/gachat.apk`에 올라갑니다. 안드로이드 폰으로 사이트를 열면 아래쪽에 "안드로이드 앱 받기" 링크가 보입니다.
 
-- `android-apk`: 안드로이드 폰에 바로 설치하는 테스트용 APK입니다. 다시 빌드한 APK는 서명이 달라 설치가 막힐 수 있으며, 그때는 기존 앱을 지우고 설치합니다.
-- `ios-simulator`: Mac의 iOS 시뮬레이터용입니다. 아이폰에는 설치되지 않습니다.
+새 APK를 기존 앱 위에 덮어 설치하려면 서명 키가 늘 같아야 합니다. 처음 한 번 키를 만들어 레포 Secrets에 `APK_KEYSTORE`로 넣어두세요. 키 파일은 잃어버리지 않게 보관하고 커밋하지 않습니다.
+
+```bash
+mkdir -p ~/gachat-key && cd ~/gachat-key
+openssl req -x509 -newkey rsa:2048 -nodes -days 10000 -subj "/CN=gachat" -keyout key.pem -out cert.pem
+openssl pkcs12 -export -name androiddebugkey -inkey key.pem -in cert.pem -out gachat.keystore -passout pass:android
+base64 < gachat.keystore | gh secret set APK_KEYSTORE -R <계정>/<레포>
+```
+
+iOS는 Actions 탭의 **iOS 시뮬레이터 빌드**에서 Mac 시뮬레이터용만 만듭니다. 아이폰에는 설치되지 않습니다.
 
 아이폰에 설치하려면 Mac과 Xcode 26 이상에서 아래를 실행하고, Signing & Capabilities에서 본인 Team을 고른 뒤 실행합니다.
 
