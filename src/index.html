@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가챳</title>
+<meta name="description" content="대화 주제, 여행지, 데이트 코스를 캡슐로 뽑아요.">
+<meta name="theme-color" content="#FFD43A">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><svg viewBox="0 -840 1764 900" role="img" aria-label="가챳"><defs><clipPath id="cl"><path d="M-20-100H701V900H-20z"/></clipPath><clipPath id="cr"><path d="M699-100H900V900H699z"/></clipPath></defs><g transform="scale(1 -1)" fill="currentColor"><path d="M810 583H873V304H810V-42H540V822H810ZM32 525V795H513Q513 612 502.0 478.5Q491 345 462.5 254.0Q434 163 381.5 107.0Q329 51 245.5 24.0Q162 -3 41 -8L9 282Q77 282 121.5 302.0Q166 322 192.0 356.5Q218 391 230.0 434.5Q242 478 243 525Z"/><g transform="translate(882)"><path clip-path="url(#cl)" d="M819 433V268H590Q589 261 588.5 254.0Q588 247 586 239Q678 236 749.0 226.5Q820 217 854 203L813 -42Q792 -34 742.0 -24.5Q692 -15 620.0 -8.0Q548 -1 461 -1L471 73Q398 15 292.0 -18.5Q186 -52 62 -52L36 186Q79 189 123.5 197.0Q168 205 207.0 218.5Q246 232 274.0 252.0Q302 272 311 297H449Q429 307 401.0 318.0Q373 329 345.0 338.0Q317 347 294 349L323 443Q225 332 53 306L0 536Q38 547 69.0 558.5Q100 570 122 592H31V786H156Q158 806 156 831H426Q427 819 427.0 808.0Q427 797 427 786H526V592H404Q402 584 398.5 575.0Q395 566 392 557Q439 552 477.5 542.5Q516 533 549 515V822H819V694H873V433ZM549 297V451L490 297Z"/><path clip-path="url(#cr)" d="M873 741V570H819V534H873V363H819V268H590Q589 261 588.5 254.0Q588 247 586 239Q678 236 749.0 226.5Q820 217 854 203L813 -42Q792 -34 742.0 -24.5Q692 -15 620.0 -8.0Q548 -1 461 -1L471 73Q398 15 292.0 -18.5Q186 -52 62 -52L36 186Q79 189 123.5 197.0Q168 205 207.0 218.5Q246 232 274.0 252.0Q302 272 311 297H549V479L500 315Q478 328 444.0 338.5Q410 349 373.0 357.0Q336 365 303 368L327 493Q281 421 211.5 373.0Q142 325 53 311L0 573Q38 589 64.0 605.0Q90 621 106.0 645.5Q122 670 130.5 710.0Q139 750 140 813H410Q410 761 404.0 713.0Q398 665 384 620Q430 619 472.5 613.5Q515 608 549 592V822H819V741Z"/></g></g></svg></h1>
+  <nav id="tabs" aria-label="가챠 고르기"></nav>
+</header>
+
+<main>
+  <section class="machine" aria-labelledby="plate">
+    <div class="window">
+      <div id="pile" aria-hidden="true"></div>
+      <p id="empty" hidden>다 뽑았어요</p>
+    </div>
+    <h2 id="plate"></h2>
+    <div class="panel">
+      <div class="chute" aria-hidden="true"><div id="drop" class="capsule" hidden></div></div>
+      <button id="knob" type="button" aria-describedby="left"><span class="dial" aria-hidden="true"><i></i></span><span id="knobText">돌려서 뽑기</span></button>
+    </div>
+  </section>
+  <section class="side">
+    <p id="desc"></p>
+    <div id="tags" role="group" aria-label="종류 고르기"></div>
+    <p id="left" aria-live="polite"></p>
+    <button id="refill" type="button" class="text">캡슐 다시 채우기</button>
+  </section>
+</main>
+
+<footer>
+  <span id="version"></span>
+  <button id="check" type="button" class="text">새 버전 확인</button>
+  <span id="checkResult" role="status"></span>
+</footer>
+
+<dialog id="result" aria-labelledby="slipText">
+  <div class="shell top" aria-hidden="true"></div>
+  <div class="slip">
+    <p id="slipTag"></p>
+    <p id="slipText"></p>
+    <p id="slipNote"></p>
+    <div class="actions">
+      <button id="again" type="button" class="primary">하나 더 뽑기</button>
+      <button id="close" type="button">닫기</button>
+    </div>
+  </div>
+  <div class="shell bottom" aria-hidden="true"></div>
+</dialog>
+
+<dialog id="adult" class="ask" aria-labelledby="adultTitle">
+  <h2 id="adultTitle">만 19세 이상인가요?</h2>
+  <p>연인 사이의 스킨십과 성에 관한 질문이 들어 있어요.</p>
+  <div class="actions">
+    <button id="adultYes" type="button" class="primary">네, 19세 이상이에요</button>
+    <button id="adultNo" type="button">아니요</button>
+  </div>
+</dialog>
+
+<dialog id="update" class="ask" aria-labelledby="updateTitle">
+  <h2 id="updateTitle">새 버전이 나왔어요</h2>
+  <p id="updateInfo"></p>
+  <p id="updateError" role="alert" hidden>업데이트를 받지 못했어요. 인터넷 연결을 확인하고 잠시 뒤 다시 눌러주세요.</p>
+  <div class="actions">
+    <button id="updateYes" type="button" class="primary">지금 업데이트</button>
+    <button id="updateNo" type="button">나중에</button>
+  </div>
+</dialog>
+
+<noscript>이 페이지는 자바스크립트를 켜야 쓸 수 있어요.</noscript>
+<script src="app.js" type="module"></script>
+</body>
+</html>
